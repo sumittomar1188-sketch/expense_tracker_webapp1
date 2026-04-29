@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">ExpenseFlow logo</title>
+  <desc id="desc">A rounded square badge with EF initials and a rising chart accent.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="55%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#c7d2fe" />
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="288" height="288" rx="72" fill="url(#bg)" />
+  <rect x="34" y="34" width="252" height="252" rx="56" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="4" />
+  <path d="M92 214V106h94v24h-66v20h58v23h-58v41z" fill="url(#accent)" />
+  <path d="M196 106h24v85c0 19 10 29 28 29h10v24h-14c-31 0-48-19-48-50z" fill="url(#accent)" />
+  <path d="M82 236l44-38 30 20 34-50 43 32 28-50" fill="none" stroke="#f8fafc" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" opacity="0.94" />
+  <circle cx="82" cy="236" r="8" fill="#f8fafc" />
+  <circle cx="126" cy="198" r="8" fill="#f8fafc" />
+  <circle cx="156" cy="218" r="8" fill="#f8fafc" />
+  <circle cx="190" cy="168" r="8" fill="#f8fafc" />
+  <circle cx="233" cy="200" r="8" fill="#f8fafc" />
+  <circle cx="261" cy="150" r="8" fill="#f8fafc" />
+</svg>

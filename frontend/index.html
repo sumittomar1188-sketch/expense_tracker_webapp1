@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExpenseFlow Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to light mode">
+    <span class="theme-toggle-track">
+      <span class="theme-toggle-label theme-toggle-label-dark">Dark</span>
+      <span class="theme-toggle-thumb"></span>
+      <span class="theme-toggle-label theme-toggle-label-light">Light</span>
+    </span>
+  </button>
+
+  <div class="auth-overlay" id="auth-overlay">
+    <div class="auth-card card">
+      <div class="auth-header">
+        <h2>ExpenseFlow Login</h2>
+        <p>Sign in with Gmail or create a username/password account.</p>
+      </div>
+      <div class="auth-toggle">
+        <button type="button" id="login-tab" class="auth-tab active">Login</button>
+        <button type="button" id="signup-tab" class="auth-tab">Sign Up</button>
+      </div>
+
+      <form id="login-form">
+        <div class="field-row">
+          <label for="login-identifier">Username or Email</label>
+          <input type="text" id="login-identifier" placeholder="john@example.com" required />
+        </div>
+        <div class="field-row">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <div class="button-row">
+          <button type="submit" class="primary-btn">Login</button>
+          <button type="button" id="google-login-button" class="secondary-btn oauth-btn">Continue with Google</button>
+        </div>
+      </form>
+
+      <form id="signup-form" class="hidden">
+        <div class="field-row">
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" placeholder="your username" required />
+        </div>
+        <div class="field-row">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="you@gmail.com" required />
+        </div>
+        <div class="field-row">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="••••••••" required />
+        </div>
+        <div class="field-row">
+          <label for="signup-confirm-password">Confirm Password</label>
+          <input type="password" id="signup-confirm-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="primary-btn">Create account</button>
+      </form>
+
+      <div id="auth-message" class="message hidden"></div>
+      <p class="oauth-note">If you want Gmail login to work, set a Google OAuth client ID in the app or use local sign up.</p>
+    </div>
+  </div>
+
+  <div class="page-wrapper hidden" id="app-wrapper">
+    <div class="corner-logo-wrap">
+      <img id="app-logo" class="corner-logo" src="logo.png" alt="ExpenseFlow logo" />
+    </div>
+
+    <div class="dashboard-shell">
+      <aside class="sidebar card">
+        <div class="sidebar-brand">
+          <div>
+            <h1>ExpenseFlow</h1>
+            <p>Smart spending in a beautiful dashboard.</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-item active" data-view="home-view">Home</button>
+          <button type="button" class="nav-item" data-view="profile-view">Profile</button>
+          <button type="button" class="nav-item" data-view="history-view">History</button>
+          <button type="button" class="nav-item" data-view="insights-view">Insights</button>
+        </nav>
+        <div class="sidebar-profile card" id="profile-card">
+          <span class="profile-eyebrow">Profile</span>
+          <strong id="profile-username">Guest</strong>
+          <span id="profile-email">Sign in to see your email</span>
+        </div>
+        <div class="auth-status hidden" id="auth-status">
+          <span id="current-user-display"></span>
+          <button type="button" id="logout-button" class="secondary-btn">Logout</button>
+        </div>
+      </aside>
+
+      <div class="app-card">
+        <section class="dashboard-view" id="home-view">
+          <div class="brand-bar">
+            <div class="brand-copy">
+              <div>
+                <h2>ExpenseFlow Dashboard</h2>
+                <p>Track, review, and understand your spending from one place.</p>
+              </div>
+            </div>
+            <div class="brand-actions">
+              <div class="brand-badge">3D Dashboard</div>
+            </div>
+          </div>
+
+          <div class="top-grid">
+            <section class="form-panel card">
+              <div class="panel-head">
+                <div>
+                  <h2>Add Expense</h2>
+                  <p>Save your spending in seconds.</p>
+                </div>
+                <span class="badge">New</span>
+              </div>
+
+              <form id="expense-form">
+                <div class="field-row">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" placeholder="e.g. Coffee" required />
+                </div>
+                <div class="field-row double-row">
+                  <div>
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" name="amount" placeholder="00" min="0" required />
+                  </div>
+                  <div>
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category" placeholder="Food, Travel" required />
+                  </div>
+                </div>
+                <div class="field-row">
+                  <label for="date">Date</label>
+                  <input type="date" id="date" name="date" required />
+                </div>
+                <div class="button-row">
+                  <button type="submit" class="primary-btn">Add Expense</button>
+                </div>
+              </form>
+              <div id="message" class="message hidden"></div>
+            </section>
+
+            <section class="stats-panel card">
+              <div class="panel-head">
+                <div>
+                  <h2>Spend Summary</h2>
+                  <p>Quick view of your total spending.</p>
+                </div>
+              </div>
+
+              <div class="summary-grid">
+                <div class="summary-card blue-card">
+                  <p>Total Expense</p>
+                  <strong id="total-expense">0</strong>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-head">
+                  <div>
+                    <h3>Daily Expense Summary</h3>
+                    <p>Your recent spending by day.</p>
+                  </div>
+                </div>
+                <div class="chart-shell">
+                  <svg id="daily-expense-chart" class="daily-chart" viewBox="0 0 360 220" role="img" aria-label="Daily expense summary chart"></svg>
+                </div>
+                <div id="daily-chart-empty" class="chart-empty">Add some expenses to see your daily summary.</div>
+              </div>
+
+              <div class="small-info">
+                <span>Tip:</span> Keep your top category under control to improve savings.
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="dashboard-view hidden" id="profile-view">
+          <div class="panel-head">
+            <div>
+              <h2>User Profile</h2>
+              <p>Your account details and current session info.</p>
+            </div>
+            <span class="badge">Account</span>
+          </div>
+          <div class="profile-view-grid">
+            <div class="profile-detail-card card">
+              <span class="profile-eyebrow">Username</span>
+              <strong id="profile-view-username">Guest</strong>
+            </div>
+            <div class="profile-detail-card card">
+              <span class="profile-eyebrow">Email</span>
+              <strong id="profile-view-email">Sign in to see your email</strong>
+            </div>
+            <div class="profile-detail-card card">
+              <span class="profile-eyebrow">Status</span>
+              <strong id="profile-view-status">Signed out</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-view hidden" id="history-view">
+          <div class="table-section card" id="history-section">
+            <div class="panel-head">
+              <div>
+                <h2>Expense History</h2>
+                <p>Open the list to view and remove expenses.</p>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="expenses-table-body">
+                  <tr><td colspan="5" class="empty-state">Open History to view your expenses.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-view hidden" id="insights-view">
+          <section class="insights-section card" id="insights-card">
+          <div class="panel-head">
+            <div>
+              <h2>Insights</h2>
+              <p>See your best saving suggestions.</p>
+            </div>
+            <span class="badge insight-badge">Smart</span>
+          </div>
+          <div class="insight-grid">
+            <div class="insight-item">
+              <span>Highest</span>
+              <strong id="highest-category">-</strong>
+            </div>
+            <div class="insight-item">
+              <span>Lowest</span>
+              <strong id="lowest-category">-</strong>
+            </div>
+            <div class="insight-item total-insight">
+              <span>Total</span>
+              <strong id="insight-total">-</strong>
+            </div>
+          </div>
+          <div class="insight-list">
+            <h3>Suggestions</h3>
+            <ul id="suggestions-list"></ul>
+          </div>
+        </section>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="loader"></div>
+    <span>Processing...</span>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="script.js"></script>
+</body>
+</html>
