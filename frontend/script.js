@@ -1,13 +1,20 @@
-const BACKEND_API_URL = "http://localhost:8000";
+const DEFAULT_API_URL = "https://expense-tracker-webapp1-3.onrender.com";
+const isHttpPage = window.location.protocol === "http:" || window.location.protocol === "https:";
 const API_URL = (() => {
-  if (!window.location.protocol.startsWith("http")) {
-    return BACKEND_API_URL;
+  const configuredApiUrl =
+    typeof window.EXPENSE_TRACKER_API_URL === "string"
+      ? window.EXPENSE_TRACKER_API_URL.trim()
+      : "";
+
+  if (configuredApiUrl) {
+    return configuredApiUrl.replace(/\/+$/, "");
   }
-  const host = window.location.host;
-  if (host === "localhost:8000" || host === "127.0.0.1:8000") {
+
+  if (isHttpPage && window.location.origin === DEFAULT_API_URL) {
     return "";
   }
-  return BACKEND_API_URL;
+
+  return DEFAULT_API_URL;
 })();
 let googleClientId = "";
 const THEME_STORAGE_KEY = "expenseflow-theme";
@@ -313,9 +320,8 @@ function renderDailyExpenseChart(expenses) {
 }
 
 function ensureHttpProtocol() {
-  if (!window.location.protocol.startsWith("http")) {
-    showAuthMessage("Please open the app through http://localhost:8000 by starting the backend server. Do not open index.html directly.");
-    return false;
+  if (!isHttpPage) {
+    showAuthMessage("Email and password login will work here, but Google sign-in needs the app opened from an http or https address.", "error");
   }
   return true;
 }
@@ -461,6 +467,13 @@ window.handleGoogleCredentialResponse = async (credentialResponse) => {
 };
 
 function initializeGoogleLogin() {
+  if (!isHttpPage) {
+    googleLoginButton.innerHTML = "";
+    googleLoginButton.textContent = "Google sign-in requires http or https";
+    googleLoginButton.disabled = true;
+    return;
+  }
+
   if (!googleClientId || !window.google?.accounts?.id) {
     return;
   }
